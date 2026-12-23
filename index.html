@@ -78,6 +78,10 @@ a.ws{display:flex;flex-direction:column;gap:6px;padding:16px;border:1.5px solid 
 a.ws:hover,a.ws:focus-visible{border-color:#5fbf8c;box-shadow:0 8px 22px rgba(29,78,216,.10);transform:translateY(-2px);outline:none}
 .ab{font-weight:700;font-size:17px;line-height:1.25}
 .ti{font-size:14.5px;color:#3a4657;line-height:1.4}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:12.5px;font-weight:600;line-height:1;padding:5px 9px;border-radius:999px;background:#fff;border:1px solid}
+.tag.ar{color:#1f2a44;border-color:#9aa5bd}
+.tag.na{color:#6b5a3a;border-color:#d6c49a;background:#fffaf0}
 .ft{margin-top:auto;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;padding-top:8px}
 .dl{color:var(--green);font-weight:600}
 .arr{font-size:13.5px;color:var(--green);margin-top:-2px}
@@ -167,15 +171,15 @@ footer .me a{border-color:transparent}
 <script>
 {
 const W=[
-["AIRCom","AI Rooted in Communities","https://aircom2027.github.io/","2027-02-05",""],
-["BLP","Third Workshop on Bangla Language Processing","https://blp-workshop.github.io","2027-02-15",""],
-["CHum","Third Workshop on Computational Humor","https://chumweb.org/","2027-02-05","2027-03-12"],
-["ClinicalNLP","Ninth Workshop on Clinical Natural Language Processing","https://clinical-nlp.github.io/2027/","2027-02-24",""],
-["CLPsych","12th Workshop on Computational Linguistics and Clinical Psychology","https://clpsych.org/","2027-02-24",""],
-["LangCode","First Language and Code Workshop","https://langcode2027.github.io/","2027-02-05","2027-03-12"],
-["LT-EDI","Seventh Workshop on Language Technology for Equality, Diversity and Inclusion","https://sites.google.com/view/ltedi-2027/home","2027-02-04",""],
-["RBD","Retrieval Beyond Documents: Capability Retrieval for Language Agents","https://rbd-workshop.github.io/","2027-02-05","2027-03-12"],
-["W-NUT","12th Workshop on Natural User-generated Text","https://noisy-text.github.io/2027/","2027-02-05",""]
+["AIRCom","AI Rooted in Communities","https://aircom2027.github.io/","2027-02-05","","B"],
+["BLP","Third Workshop on Bangla Language Processing","https://blp-workshop.github.io","2027-02-15","",""],
+["CHum","Third Workshop on Computational Humor","https://chumweb.org/","2027-02-05","2027-03-12","A"],
+["ClinicalNLP","Ninth Workshop on Clinical Natural Language Processing","https://clinical-nlp.github.io/2027/","2027-02-24","","A"],
+["CLPsych","12th Workshop on Computational Linguistics and Clinical Psychology","https://clpsych.org/","2027-02-24","","A"],
+["LangCode","First Language and Code Workshop","https://langcode2027.github.io/","2027-02-05","2027-03-12","A"],
+["LT-EDI","Seventh Workshop on Language Technology for Equality, Diversity and Inclusion","https://sites.google.com/view/ltedi-2027/home","2027-02-04","","A"],
+["RBD","Retrieval Beyond Documents: Capability Retrieval for Language Agents","https://rbd-workshop.github.io/","2027-02-05","2027-03-12","B"],
+["W-NUT","12th Workshop on Natural User-generated Text","https://noisy-text.github.io/2027/","2027-02-05","",""]
 ];
 const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const fmt=d=>{if(!d)return 'TBA';const [y,m,dd]=d.split('-');return `${M[m-1]} ${+dd}, ${y}`};
@@ -201,7 +205,7 @@ function draw(){
  const f=W.filter(w=>(!s||(w[0]+' '+w[1]).toLowerCase().includes(s))&&(!sel||w[3]===(sel==='tba'?'':sel)));
  document.getElementById('count').textContent=`${f.length} workshop${f.length===1?'':'s'}`;
  const html=G.map(g=>{const ws=f.filter(w=>w[3]===g).sort((x,y)=>key(x).localeCompare(key(y)));if(!ws.length)return '';const [st]=status(g);
-  return `<section><div class="gh"><h2>${fmt(g)}</h2><span class="d">${g?st:''}</span><span class="c">${ws.length} workshop${ws.length>1?'s':''}</span></div><div class="grid">${ws.map(([a,t,u,d,r])=>`<a class="ws" href="${e(u)}" target="_blank" rel="noopener"><div class="ab">${e(a||t)}</div>${a?`<div class="ti">${e(t)}</div>`:''}<div class="ft">${d?`<span class="dl">Deadline: ${fmt(d)}</span>`:'<span class="dl tba">Deadline: TBA</span>'}<span class="open">Open ↗</span></div>${r?`<div class="arr">ARR commitment: ${fmt(r)}</div>`:''}</a>`).join('')}</div></section>`}).join('');
+  return `<section><div class="gh"><h2>${fmt(g)}</h2><span class="d">${g?st:''}</span><span class="c">${ws.length} workshop${ws.length>1?'s':''}</span></div><div class="grid">${ws.map(([a,t,u,d,r,k])=>`<a class="ws" href="${e(u)}" target="_blank" rel="noopener"><div class="ab">${e(a||t)}</div>${a?`<div class="ti">${e(t)}</div>`:''}${k?`<div class="tags">${k!=='N'?'<span class="tag ar">Archival</span>':''}${k!=='A'?'<span class="tag na">Non-archival</span>':''}</div>`:''}<div class="ft">${d?`<span class="dl">Deadline: ${fmt(d)}</span>`:'<span class="dl tba">Deadline: TBA</span>'}<span class="open">Open ↗</span></div>${r?`<div class="arr">ARR commitment: ${fmt(r)}</div>`:''}</a>`).join('')}</div></section>`}).join('');
  L.innerHTML=html||'<p class="none">No workshops match your search.</p>';
 }
 q.addEventListener('input',draw);

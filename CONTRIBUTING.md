@@ -6,18 +6,18 @@ Thanks for helping keep this list useful. Every workshop lives in one list, `W`,
 
 1. Open [`index.html`](index.html) and click the pencil icon. GitHub will fork the repo for you.
 2. Find the line `const W=[` and copy an existing line in that list. Keep the comma at the end of each line and none after the last one.
-3. Edit the five values (see [Fields](#fields)).
+3. Edit the six values (see [Fields](#fields)).
 4. Open a pull request with a link to the page where you found the details (the workshop website or its OpenReview page).
 
 Example line:
 
 ```js
-["CHum","Third Workshop on Computational Humor","https://chumweb.org/","2027-02-05","2027-03-12"],
+["CHum","Third Workshop on Computational Humor","https://chumweb.org/","2027-02-05","2027-03-12","A"],
 ```
 
 ## Fields
 
-Each line has five values, in this order:
+Each line has six values, in this order:
 
 | # | What to put | Example |
 |---|---|---|
@@ -26,6 +26,7 @@ Each line has five values, in this order:
 | 3 | Workshop website (`https://`). If there is none, use its OpenReview page | `"https://chumweb.org/"` |
 | 4 | Direct paper submission deadline as `YYYY-MM-DD` (AoE), or `""` if not announced | `"2027-02-05"` |
 | 5 | ARR commitment deadline as `YYYY-MM-DD` (AoE), or `""` if none | `"2027-03-12"` |
+| 6 | Paper type: `"A"` archival only, `"N"` non-archival only, `"B"` both, or `""` if not stated | `"A"` |
 
 The page groups workshops by deadline, sorts them by abbreviation, and counts the days left on its own. A workshop with `""` as its deadline shows as **TBA**.
 
