@@ -94,6 +94,8 @@ footer{margin-top:48px;padding:8px 16px 40px;border-top:1px solid var(--line);te
 footer .credit{background:none;border:0;backdrop-filter:none;color:var(--mute);margin-top:24px}
 footer .credit b{color:var(--ink)}
 footer .me a{border-color:transparent}
+.visits{margin:14px 0 0;display:flex;justify-content:center}
+.visits img{height:20px;display:block}
 .contrib{margin:10px 0 0;color:var(--mute);font-size:14px}
 
 @media(max-width:640px){
@@ -167,6 +169,7 @@ footer .me a{border-color:transparent}
  <p class="contrib">Know a workshop that is missing? <a href="https://github.com/smsnobin77/naacl27-workshops" target="_blank" rel="noopener">Add it on GitHub</a>.</p>
  <p class="contrib">Find it useful? <a href="https://github.com/smsnobin77/naacl27-workshops" target="_blank" rel="noopener">⭐ Star the repo on GitHub</a>.</p>
  <p class="contrib">Deadlines are AoE, from each workshop's website and <a href="https://openreview.net/group?id=aclweb.org/NAACL/2027/Workshop" target="_blank" rel="noopener">OpenReview</a>. Last checked Dec 23, 2026. Not affiliated with NAACL.</p>
+ <p class="visits" id="visits" hidden></p>
 </footer>
 
 <script>
@@ -217,6 +220,13 @@ const n=W.length;
 document.getElementById('share').href='https://x.com/intent/post?text='+encodeURIComponent(`NAACL 2027 workshops and submission deadlines: ${n} in one list.`)+'&url='+encodeURIComponent(link);
 document.getElementById('share-li').href='https://www.linkedin.com/feed/?shareActive=true&text='+encodeURIComponent(`NAACL 2027 workshops in one place: ${n} workshops with submission deadlines.\n\nSearch by name, see what is due first, and open each workshop site. The list is open source, so you can add a missing workshop on GitHub.\n\n${link}`);
 }
+(function visits(){
+ if(location.hostname!=='smsnobin77.github.io') return;
+ const box=document.getElementById('visits'); if(!box) return;
+ const img=new Image(); img.alt='Visitor count'; img.loading='lazy'; img.referrerPolicy='no-referrer';
+ img.src='https://hits.sh/smsnobin77.github.io/naacl27-workshops.svg?style=flat-square&label=visitors&color=c0362c&labelColor=4b5a75';
+ img.onload=()=>{box.hidden=false}; box.appendChild(img);
+})();
 </script>
 </body>
 </html>
